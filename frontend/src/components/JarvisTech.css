@@ -1,0 +1,80 @@
+/* Modified for Jarvis PT-BR, derived from Open Ultron. See NOTICE. */
+/* Technical HUD: built-in fonts and static geometry, no asset downloads. */
+.jv.jc-clean.jo-orbit.jh-tech{--jh-title:Bahnschrift,'Segoe UI Variable','Segoe UI',sans-serif;--jh-mono:'Cascadia Code',Consolas,monospace;--panel:#07151e;--bg:#030b11;font-family:'Segoe UI Variable','Segoe UI',sans-serif;background:radial-gradient(ellipse at 50% 41%,#102b364a,transparent 48%),linear-gradient(135deg,#02070c,#06111a 58%,#02080e)}
+.jv.jc-clean.jh-tech:not(.jw-custom){--line:#183c4c}
+.jv.jc-clean.jh-tech .jv-grid{opacity:.055;background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000,transparent 74%)}
+.jv.jc-clean.jo-orbit.jh-tech .jc-top{padding:21px 32px 20px;border-bottom:1px solid #71d6fa16;background:linear-gradient(90deg,#0a1b26aa,#06111a55)}
+.jh-tech .jc-brand-block{gap:13px}.jh-brand-symbol{display:grid;place-items:center;width:31px;height:31px;border:1px solid color-mix(in srgb,var(--acc) 42%,transparent);color:var(--acc);background:#0b2432;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.jv.jc-clean.jo-orbit.jh-tech .jv-brand{font:500 19px/1 var(--jh-title);letter-spacing:.24em;color:#b6f4ff}
+.jh-tech .jc-availability{border-left:1px solid #ffffff17;padding-left:16px;font:10px/1.3 var(--jh-mono);letter-spacing:.015em;color:#718e9f}.jh-tech .jc-availability i{box-shadow:0 0 8px #36cce355}
+.jh-tech .jc-clock{font:12px/1 var(--jh-mono);color:#7896a8;letter-spacing:.07em;margin-right:20px}
+.jv.jc-clean.jh-tech .jc-top-action,.jh-tech .jc-popover>summary{min-height:37px;padding:9px 14px;gap:9px;border-radius:2px;border:1px solid #244655;color:#a7c5d5;background:linear-gradient(120deg,#10263188,#0a182180);font:500 11px/1.2 var(--jh-title);letter-spacing:.085em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));transition:background-color .16s,color .16s,border-color .16s}
+.jv.jc-clean.jh-tech .jc-top-action:hover,.jh-tech .jc-popover>summary:hover,.jh-tech .jc-popover[open]>summary{color:#e3fcff;background-color:#123849;border-color:#3b9dba}
+.jh-tech .jc-menu-icon{display:flex;color:var(--acc)}.jh-tech .jo-message-count{font:9px var(--jh-mono);padding-left:4px;color:#6f9bae}
+.jh-tech .jc-popover-body{border-radius:3px;padding:7px;background:#081823;border-color:#28536a;box-shadow:0 14px 35px #0009;border-top:2px solid color-mix(in srgb,var(--acc) 65%,transparent)}
+.jh-tech .jc-popover-body button,.jh-tech .jc-popover-body a{border-radius:2px;font:12px/1.5 'Segoe UI',sans-serif;color:#b2c8d4;min-height:37px}.jh-tech .jc-popover-body button:hover{background:#163344}
+.jv.jc-clean.jo-orbit.jh-tech .jv-core{width:min(51vh,49vw,520px);color:var(--acc);background:none;border:0;box-shadow:none}
+.jh-tech .jh-reactor-mode>.jv-rings{display:none}.jh-tech .jh-reactor-mode>.jv-canvas{visibility:hidden;pointer-events:none;animation:none!important}
+.jh-reactor{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:var(--acc);pointer-events:none}
+.jh-reactor-labels{font:8px var(--jh-mono);letter-spacing:2.5px;opacity:.65}
+.jh-reactor-static,.jh-orbit-layer,.jh-orbit-layer>svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.jh-orbit-layer{transform-origin:center;transform:rotate(0);transition:transform .5s steps(12,end)}
+.jh-reactor[data-phase=listening] .jh-orbit-0{transform:rotate(10deg)}
+.jh-reactor[data-phase=thinking] .jh-orbit-0{transform:rotate(38deg)}
+.jh-reactor[data-phase=speaking] .jh-orbit-0{transform:rotate(22deg)}
+.jh-reactor[data-phase=listening] .jh-orbit-1{transform:rotate(-8deg)}
+.jh-reactor[data-phase=thinking] .jh-orbit-1{transform:rotate(-24deg)}
+.jh-reactor[data-phase=speaking] .jh-orbit-1{transform:rotate(-15deg)}
+.jh-reactor-energy{position:absolute;left:50%;top:50%;width:26%;height:26%;border-radius:50%;background:radial-gradient(circle,transparent 40%,color-mix(in srgb,var(--acc) 40%,transparent) 65%,transparent 72%);opacity:.1;transform:translate(-50%,-50%) scale(.96);transition:transform .3s ease,opacity .3s ease;pointer-events:none}
+.jh-reactor[data-phase=speaking] .jh-reactor-energy{opacity:.6;transform:translate(-50%,-50%) scale(1.08)}
+.jh-reactor[data-phase=thinking] .jh-reactor-energy{opacity:.35}
+.jh-reactor-mode>.jv-rings,.jh-reactor-mode>.jv-rings *{animation:none!important;will-change:auto!important;filter:none!important}
+.jh-tech .jv-core[data-motion=off] .jh-reactor *{animation:none!important;transition:none!important}
+.jh-tech .jw-orb-status{position:relative;inset:auto;transform:none;align-self:center;padding:12px 25px 10px;border-top:1px solid #62d9f51c;min-width:210px}
+.jh-tech .jw-orb-status:before,.jh-tech .jw-orb-status:after{content:'';position:absolute;top:-2px;width:3px;height:3px;background:var(--acc)}.jh-tech .jw-orb-status:before{left:0}.jh-tech .jw-orb-status:after{right:0}
+.jv.jc-clean.jo-orbit.jh-tech .jw-orb-status strong{font:500 13px/1.4 var(--jh-title);letter-spacing:.18em;text-transform:uppercase;color:#b5e4f3}
+.jv.jc-clean.jo-orbit.jh-tech .jw-orb-status small{font:10px/1.6 var(--jh-mono);color:#607f92;margin-top:4px}
+.jh-tech .jw-orb-status>svg{width:17px;height:17px;color:var(--acc);opacity:.7}
+.jv.jc-clean.jo-orbit.jh-tech .jv-live{font:14px/1.6 'Segoe UI',sans-serif;color:#9ebbc9;letter-spacing:.015em;max-width:580px}
+.jv.jc-clean.jo-orbit.jh-tech .jv-core-wrap{gap:8px}
+.jv.jc-clean.jh-tech .jv-vis-pill{border-radius:3px;background:#0b202b;border-color:#225165;color:#afd1e1;font:11px var(--jh-title);letter-spacing:.05em;min-height:35px;gap:9px;padding:9px 13px}
+.jv.jc-clean.jh-tech .jc-cancel{border-color:#805342;color:#e5c3a9;background:#241b17}.jh-tech .jc-cancel:hover{background:#3a241c}
+.jh-tech .jo-context-hint{font:10px/1.5 var(--jh-mono);letter-spacing:.04em;color:#557487;margin-bottom:6px}
+.jv.jc-clean.jo-orbit.jh-tech .jv-bar{position:relative;min-height:68px;max-width:900px;border-radius:4px;border:1px solid #1e4254;background:linear-gradient(110deg,#091a25f2,#06131cfa);box-shadow:0 5px 26px #0004;margin-bottom:26px;gap:9px;padding:10px 12px}
+.jh-tech .jv-bar:before{content:'';position:absolute;left:38%;right:38%;top:-1px;height:1px;background:var(--acc);opacity:.8;pointer-events:none}
+.jv.jc-clean.jh-tech .jv-bar input{font:14px/1.4 'Segoe UI Variable','Segoe UI',sans-serif;color:#d5efff;padding-left:10px;letter-spacing:.025em}.jh-tech .jv-bar input::placeholder{color:#537488}
+.jv.jc-clean.jh-tech .jv-bar .jv-icon,.jv.jc-clean.jh-tech .jv-bar .jv-mic{width:40px;min-width:40px;height:40px;border-radius:3px;border:1px solid #244858;background:#0c2330;color:#8fb8cb}
+.jv.jc-clean.jh-tech .jv-bar .jv-mic.on{background:#0e3445;border-color:#337e98;color:#78e5ff;box-shadow:inset 0 0 12px #25c5ef0d}
+.jv.jc-clean.jh-tech .jv-bar .jv-icon:disabled{opacity:.3}.jh-tech .jv-bar button:not(:disabled):hover{background:#17394a;color:#ddfaff}
+.jh-tech .jv-bar svg{stroke-width:1.5}.jh-tech .jv-bar .jc-popover>summary{border-color:transparent;background:none;clip-path:none}
+.jh-tech .jc-drawer{background:#071722;border-color:#244f62}.jh-tech .jc-drawer>header{border-bottom:1px solid #224252;padding-bottom:17px}
+.jh-tech .jc-drawer>header h2{font:500 15px var(--jh-title);letter-spacing:.13em;text-transform:uppercase;color:#b6e6f5}.jh-tech .jc-drawer>header button{font:10px var(--jh-title);text-transform:uppercase;letter-spacing:.1em;border-color:#315468;border-radius:2px}
+.jv.jc-clean.jh-tech .jw-message{border-radius:3px;background:#0c2331;color:#bfd6e4;border:1px solid #173b50;font:14px/1.65 'Segoe UI',sans-serif}
+.jv.jc-clean.jh-tech .jv-ultron.jw-message{background:none;border-color:transparent;border-left:1px solid #28718b;padding-left:15px}
+.jh-tech .jw-message>header b{font:10px var(--jh-mono);letter-spacing:.08em;text-transform:uppercase}.jh-tech .jw-message-copy{border-radius:2px;font:10px var(--jh-mono);color:#7297aa;border-color:#214352}
+.jh-tech .jo-reply-preview{border-radius:3px;border-color:#20485c;background:#091d2a}.jh-tech .jo-reply-text{font:13px/1.7 'Segoe UI',sans-serif;color:#adccde}
+.jh-tech .jw-dialog{border-radius:5px;background:#071722;border:1px solid #27556d}.jh-tech .jw-dialog h2,.jh-tech .jw-sidebar button{font-family:var(--jh-title)}.jh-tech .jw-dialog>header h1,.jh-tech .jw-dialog>header h2{letter-spacing:.1em}
+.jh-tech .jw-dialog button,.jh-tech .jw-dialog input,.jh-tech .jw-dialog textarea,.jh-tech .jw-dialog select{border-radius:3px}.jh-tech .jw-dialog button{font-family:var(--jh-title)}
+.jh-tech .jw-dialog aside button[aria-current=true],.jh-tech .jw-dialog aside button.active{border-color:#2b7f9d;background:#103348;color:#c8f5ff}
+.jh-tech .jw-dialog input,.jh-tech .jw-dialog textarea,.jh-tech .jw-dialog select{border-color:#24465b;background:#07131d;color:#c2ddeb}
+.jh-tech :is(button,summary,a,input,select,textarea):focus-visible{outline:2px solid var(--acc);outline-offset:2px}.jh-tech .jc-top-action:focus-visible,.jh-tech summary:focus-visible{outline-offset:-3px}
+.jh-tech .jv-core:focus-visible{outline:1px dashed var(--acc);outline-offset:3px;border-radius:50%}
+
+@media(max-width:660px){
+ .jv.jc-clean.jo-orbit.jh-tech .jc-top{padding:13px 12px}.jh-tech .jc-brand-block{gap:7px}.jh-brand-symbol{display:none}.jh-tech .jc-availability{display:none}
+ .jv.jc-clean.jo-orbit.jh-tech .jv-brand{font-size:13px;letter-spacing:.18em}.jh-tech .jv-top-right{gap:5px}
+ .jv.jc-clean.jh-tech .jc-top-action,.jh-tech .jc-popover>summary{padding:8px;gap:5px;font-size:9px;letter-spacing:.025em}.jh-tech .jc-top-action svg,.jh-tech .jc-popover>summary svg{width:12px;height:12px}
+ .jv.jc-clean.jo-orbit.jh-tech .jv-core{width:min(76vw,40vh,360px)}
+ .jh-reactor-labels{font-size:9px;letter-spacing:2px}.jh-tech .jw-orb-status{min-width:175px;padding:10px 17px}
+ .jh-tech .jo-context-hint{font-size:8px;letter-spacing:0}.jv.jc-clean.jo-orbit.jh-tech .jv-bar{margin:8px auto 14px;max-width:calc(100% - 24px);min-height:59px;padding:8px;gap:4px}
+ .jv.jc-clean.jh-tech .jv-bar .jv-icon,.jv.jc-clean.jh-tech .jv-bar .jv-mic{width:33px;min-width:33px;height:35px}.jv.jc-clean.jh-tech .jv-bar input{font-size:12px;padding-left:6px}
+ .jh-tech .jv-bar .jc-modes-menu>summary{font-size:9px;padding:8px 4px}.jh-tech .jv-bar .jc-modes-menu .jc-menu-icon{display:none}
+}
+@media(prefers-reduced-motion:reduce){.jh-reactor *{animation:none!important;transition:none!important}.jh-tech button,.jh-tech summary{transition:none!important}}
+/* User themes retain their panel color, corner and text-size controls. */
+.jv.jw-custom.jh-tech .jw-message{font-size:calc(14px * var(--jw-font-scale,1));border-radius:var(--jw-radius);background:var(--jw-panel)}
+.jv.jw-custom.jh-tech .jv-bar,.jv.jw-custom.jh-tech .jw-dialog,.jv.jw-custom.jh-tech .jc-drawer{background:var(--jw-panel);border-radius:var(--jw-radius)}
+.jh-tech .jv-drawer{background:#071722;border-color:#254a60;font:13px/1.6 'Segoe UI',sans-serif;color:#bbd4e3}
+.jh-tech .jv-drawer h2{font:500 15px var(--jh-title);letter-spacing:.12em;text-transform:uppercase}
+.jh-tech .jv-drawer label{font:12px/1.7 'Segoe UI',sans-serif;color:#91afc1}
+.jh-tech .jv-drawer input,.jh-tech .jv-drawer select{border-radius:3px;border-color:#26495d;background:#0a1e2b;color:#c8e4f3;font:12px 'Segoe UI',sans-serif}

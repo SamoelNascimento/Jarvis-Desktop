@@ -1,0 +1,118 @@
+# Jarvis PT-BR
+
+## Instalador e perfil do Jarvis
+
+O instalador do painel trabalha na pasta extraída. O assistente de primeira execução e o diagnóstico foram adaptados ao português. A música é opcional e fica no computador do usuário.
+
+- `Instalar Jarvis.cmd`, `Configurar Jarvis.cmd` e `scripts/instalar_jarvis.py`
+- `deploy/windows/install.ps1` e `deploy/windows/ultron-service.ps1`
+- `scripts/install/install.sh` e `scripts/quickstart.sh`
+- `src/ultron/first_run.py`, `src/ultron/cli/doctor_cmd.py` e `frontend/src/pages/GetStartedPage.tsx`
+- `tests/test_first_run.py`, `tests/test_launcher.py`, `tests/test_jarvis_music.py` e `tests/install/test_version_history.py`
+- `README.md`, guias de instalação, exemplos e documentação do projeto
+
+## Painel e integrações
+
+Esta edição deriva de Open Ultron. A lista identifica arquivos da personalização, incluindo interfaces, scripts de inicialização, testes e ajustes para distribuição. Os créditos e termos estão em [NOTICE](NOTICE) e [LICENSE](LICENSE).
+
+- `Abrir Jarvis.vbs`
+- `Conectar Agenda.cmd`
+- `Conectar Agenda.py`
+- `Conectar Gmail.cmd`
+- `Conectar Gmail.py`
+- `Iniciar Jarvis.cmd`
+- `assets/jarvis-cyan.ico`
+- `assets/jarvis-cyan.png`
+- `frontend/index.html`
+- `frontend/package-lock.json`
+- `frontend/package.json`
+- `frontend/public/favicon.ico`
+- `frontend/src-tauri/icons/icon.ico`
+- `frontend/src/App.tsx`
+- `frontend/src/components/JarvisActivityControls.tsx`
+- `frontend/src/components/JarvisCleanLayout.css`
+- `frontend/src/components/JarvisConversation.tsx`
+- `frontend/src/components/JarvisDrawer.tsx`
+- `frontend/src/components/JarvisHologram.tsx`
+- `frontend/src/components/JarvisObservatory.css`
+- `frontend/src/components/JarvisObservatory.tsx`
+- `frontend/src/components/JarvisOrbit.css`
+- `frontend/src/components/JarvisPopover.tsx`
+- `frontend/src/components/JarvisReactor.tsx`
+- `frontend/src/components/JarvisSurface.test.tsx`
+- `frontend/src/components/JarvisSurface.tsx`
+- `frontend/src/components/JarvisTech.css`
+- `frontend/src/components/JarvisWorkbench.css`
+- `frontend/src/components/JarvisWorkbench.tsx`
+- `frontend/src/components/UltronTour.test.tsx`
+- `frontend/src/components/UltronTour.tsx`
+- `frontend/src/lib/handsFree.test.ts`
+- `frontend/src/lib/handsFree.ts`
+- `frontend/src/lib/hologramGeometry.test.ts`
+- `frontend/src/lib/hologramGeometry.ts`
+- `frontend/src/lib/hudVisualSettings.test.ts`
+- `frontend/src/lib/hudVisualSettings.ts`
+- `frontend/src/lib/hudWindow.test.ts`
+- `frontend/src/lib/hudWindow.ts`
+- `frontend/src/lib/jarvisActivity.test.ts`
+- `frontend/src/lib/jarvisActivity.ts`
+- `frontend/src/lib/neuralOrb.ts`
+- `frontend/src/lib/orbRenderBudget.test.ts`
+- `frontend/src/lib/orbRenderBudget.ts`
+- `frontend/src/lib/voiceCheck.test.ts`
+- `frontend/src/lib/voiceCheck.ts`
+- `frontend/src/lib/voiceCommands.ts`
+- `frontend/src/lib/voiceHologram.ts`
+- `frontend/src/lib/voiceVisualMotion.test.ts`
+- `frontend/src/lib/voiceVisualMotion.ts`
+- `frontend/src/lib/welcomeGuard.test.ts`
+- `frontend/src/lib/welcomeGuard.ts`
+- `frontend/src/lib/workbenchText.test.ts`
+- `frontend/src/lib/workbenchText.ts`
+- `frontend/src/pages/UltronPage.tsx`
+- `frontend/vite.config.ts`
+- `pyproject.toml`
+- `src/ultron/calendar_credentials.py`
+- `src/ultron/clap_wake.py`
+- `src/ultron/cli/__init__.py`
+- `src/ultron/deferred_whisper.py`
+- `src/ultron/desktop_watchdog.py`
+- `src/ultron/dock_microphone.py`
+- `src/ultron/engine/ollama.py`
+- `src/ultron/gmail_credentials.py`
+- `src/ultron/launcher.py`
+- `src/ultron/robot_face.py`
+- `src/ultron/server/activity_state.py`
+- `src/ultron/server/api_routes.py`
+- `src/ultron/server/app.py`
+- `src/ultron/server/assistant_tools.py`
+- `src/ultron/server/hud_window.py`
+- `src/ultron/server/production_ui.py`
+- `src/ultron/server/routes.py`
+- `src/ultron/server/ultron_brain.py`
+- `src/ultron/server/workbench.py`
+- `src/ultron/server/workbench_text.py`
+- `src/ultron/speech/_deferred.py`
+- `src/ultron/speech/_discovery.py`
+- `src/ultron/speech/faster_whisper.py`
+- `src/ultron/tools/storage/colbert_backend.py`
+- `src/ultron/top_dock.py`
+- `src/ultron/ultron_desktop.py`
+- `src/ultron/voice_id.py`
+- `src/ultron/wake_commands.py`
+- `src/ultron/welcome_brief.py`
+- `tests/engine/test_ollama_xml_retry.py`
+- `tests/server/test_activity_cancel.py`
+- `tests/server/test_activity_state.py`
+- `tests/server/test_hud_window.py`
+- `tests/server/test_workbench_local.py`
+- `tests/server/test_workbench_text.py`
+- `tests/test_desktop_mic_ownership.py`
+- `tests/test_desktop_quit.py`
+- `tests/test_desktop_startup.py`
+- `tests/test_robot_face.py`
+- `tests/test_top_dock.py`
+- `tests/test_voice_id.py`
+- `tests/test_wake_capture_levels.py`
+- `tests/test_welcome_duration.py`
+- `tests/test_welcome_voice_calibration.py`

@@ -1,0 +1,54 @@
+/* Modified for Jarvis PT-BR, derived from Open Ultron. See NOTICE. */
+/* Voice-first shell: the orb remains on the workspace's central axis. */
+.jv.jc-clean.jo-orbit:not(.jv-phone) .jv-stage{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;gap:0;width:100%;max-width:none;padding:0 24px;margin:0;flex:1;min-height:0}
+.jv.jc-clean.jo-orbit .jv-core-wrap{width:min(640px,calc(100vw - 48px));align-self:center;justify-self:center;justify-content:center;display:flex;gap:18px;margin:0;grid-area:1/1;min-width:0}
+.jv.jc-clean.jo-orbit .jv-core{width:min(48vh,46vw,480px);isolation:isolate;contain:layout style;touch-action:manipulation}
+.jv.jc-clean.jo-orbit .jv-rings{opacity:.46}
+.jo-orbit .jv-core[data-motion=calm] .jv-rings g{animation-play-state:paused!important;will-change:auto}
+.jo-orbit .jv-core[data-motion=calm] .jv-rings{animation:none;will-change:auto}
+.jo-orbit .jv-core[data-motion=calm] canvas{animation:jo-orbit-breathe 8s steps(24,end) infinite;will-change:transform,opacity}
+.jv.jc-clean.jo-orbit .jw-orb-status{gap:10px;min-height:44px}
+.jv.jc-clean.jo-orbit .jw-orb-status strong{font:500 17px/1.5 system-ui;letter-spacing:.015em;color:#d3e3ed}
+.jv.jc-clean.jo-orbit .jw-orb-status small{font-size:12px;color:#829aa9}
+.jv.jc-clean.jo-orbit .jc-top{padding:22px 30px 18px;background:linear-gradient(#060a0d66,transparent);border-bottom-color:#ffffff07}
+.jv.jc-clean.jo-orbit .jv-brand{letter-spacing:.2em;font-size:15px}
+.jo-history-button{gap:8px}
+.jo-message-count{font-size:10px;color:#839aa9;min-width:14px}
+.jv.jc-clean.jo-orbit .jc-top-action{background:transparent;border-color:#ffffff12;color:#c4d2db}
+.jv.jc-clean.jo-orbit .jv-bar{max-width:860px;margin:12px auto 26px;min-height:62px;background:color-mix(in srgb,var(--panel) 86%,black);border-radius:18px;border-color:#ffffff18}
+.jo-context-hint{text-align:center;font:12px/1.5 system-ui;color:#69818f;margin:6px 20px 0;flex:none;letter-spacing:.02em}
+.jo-orbit .jc-drawer-left{justify-content:flex-start}
+.jo-orbit .jc-drawer-left .jc-drawer{width:min(450px,calc(100vw - 16px));border-left:0;border-right:1px solid #ffffff18;display:flex;flex-direction:column;overflow:hidden;background:color-mix(in srgb,var(--panel) 97%,black)}
+.jo-orbit .jc-drawer-left .jc-drawer>header{flex:none;margin-bottom:16px}
+.jv.jc-clean.jo-orbit .jc-drawer-left .jv-log{position:static;width:100%;height:auto;max-height:none;flex:1;border:0;border-radius:0;padding:0;background:none;box-shadow:none;overflow:hidden;transform:none!important}
+.jv.jc-clean.jo-orbit .jc-drawer-left .jv-log-body{height:100%;padding:0 5px 16px;gap:18px}
+.jo-orbit .jc-drawer-backdrop:not([hidden]){animation:jo-scrim-in 160ms ease-out}
+.jo-orbit .jc-drawer-backdrop:not([hidden]) .jc-drawer{animation:jo-panel-in 180ms cubic-bezier(.2,.7,.3,1)}
+.jo-orbit .jc-drawer-left:not([hidden]) .jc-drawer{animation-name:jo-panel-left}
+.jo-orbit .jw-message{content-visibility:auto;contain-intrinsic-size:auto 100px}
+.jo-older-messages{border:1px solid #ffffff1c;border-radius:9px;background:#ffffff04;color:#a5becd;min-height:36px;cursor:pointer;font:12px system-ui;flex:none}
+.jo-search-count{color:#829aaa;font:11px system-ui;margin:0 0 4px}
+.jo-orbit.jc-layout-edit .jc-drawer-left .jv-log{overflow:visible;transform:var(--jo-editor-transform,none)!important}
+.jv.jc-clean.jo-orbit.jc-layout-edit .jv-stage{padding:0 24px;grid-template-columns:minmax(0,1fr)}
+.jo-orbit .jc-nonmodal .jc-drawer{width:min(360px,30vw)}
+.jo-orbit .jc-drawer-left.jc-nonmodal .jc-drawer{width:min(420px,33vw)}
+@keyframes jo-orbit-breathe{0%,100%{transform:scale(1);opacity:.94}50%{transform:scale(1.018);opacity:1}}
+
+@keyframes jo-panel-in{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes jo-panel-left{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes jo-scrim-in{from{opacity:0}to{opacity:1}}
+@media(max-width:660px){
+ .jv.jc-clean.jo-orbit .jc-top{padding:14px 12px}.jv.jc-clean.jo-orbit .jv-top-right{gap:5px}.jo-orbit .jc-top-action,.jo-orbit .jc-popover>summary{font-size:11px;padding:7px 9px}.jo-orbit .jc-brand-block{gap:5px}.jo-message-count{display:none}
+ .jv.jc-clean.jo-orbit .jv-core-wrap{width:calc(100vw - 32px);gap:16px;display:flex;grid-area:1/1}
+ .jv.jc-clean.jo-orbit .jv-core{width:min(67vw,38vh,330px)}
+ .jv.jc-clean.jo-orbit .jw-orb-status{justify-content:center;text-align:center;min-height:40px}.jv.jc-clean.jo-orbit .jw-orb-status strong{font-size:15px}
+ .jo-orbit .jc-drawer-left .jc-drawer{width:100%;padding:16px;border:0}.jo-context-hint{font-size:10px;margin:4px 12px 0}.jv.jc-clean.jo-orbit .jv-bar{margin:10px auto 14px;max-width:calc(100% - 24px);min-height:58px}
+ .jv.jc-clean.jo-orbit .jc-drawer-left .jv-log{grid-row:auto}.jv.jc-clean.jo-orbit .jc-active-modes{display:flex}
+}
+@media(prefers-reduced-motion:reduce){.jo-orbit .jv-core canvas,.jo-orbit .jv-rings,.jo-orbit .jc-drawer-backdrop,.jo-orbit .jc-drawer{animation:none!important;transition:none!important;will-change:auto!important}}
+
+.jo-reply-preview{display:flex;align-items:flex-start;gap:8px;width:min(680px,calc(100% - 40px));align-self:center;flex:none;padding:10px 14px;border:1px solid #ffffff12;border-radius:12px;background:color-mix(in srgb,var(--panel) 86%,transparent);margin:0 auto 7px;box-sizing:border-box}
+.jo-reply-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;background:none;border:0;padding:0;color:#b8cddc;text-align:left;font:13px/1.7 system-ui;cursor:pointer;flex:1}
+.jo-reply-dismiss{background:none;border:0;color:#8199a9;cursor:pointer;font:18px/1 system-ui;padding:3px;flex:none}
+
+.jo-orbit .jv-core[data-motion=off] canvas,.jo-orbit .jv-core[data-motion=off] .jv-rings,.jo-orbit .jv-core[data-motion=off] .jv-rings *{animation:none!important;transition:none!important;will-change:auto!important}

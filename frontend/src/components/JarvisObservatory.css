@@ -1,0 +1,234 @@
+/* Modified for Jarvis PT-BR, derived from Open Ultron. See NOTICE. */
+/* Keep the header, instrument and command rail on a common optical axis. */
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory {
+  --jh-title:'Segoe UI Variable','Segoe UI',sans-serif;
+  --jh-mono:'Cascadia Mono',Consolas,monospace;
+  --jo-soft:#89aebb; --jo-line:#183543; --panel:#07131e;
+  background:radial-gradient(ellipse at 50% 42%,#0a2539 0%,#061320 32%,#040c15 64%,#030810);
+  font-variant-numeric:tabular-nums;
+}
+.jv.jc-clean.jo-observatory .jv-grid {opacity:.18;background-size:52px 52px;mask-image:radial-gradient(ellipse,#000,transparent 78%)}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jc-top {
+  min-height:64px;padding:10px clamp(20px,3vw,64px);background:transparent;border-bottom-color:#18364699;gap:14px;
+}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-brand {font:650 16px/1 var(--jh-title);color:#e1faff;letter-spacing:.22em}
+.jo-observatory .jc-brand-block{gap:10px}
+.jo-observatory .jh-brand-symbol {display:grid;place-items:center;color:var(--acc)}
+.jo-observatory .jc-availability,.jo-observatory .jc-clock {font:13px/1.2 var(--jh-title);color:var(--jo-soft);letter-spacing:normal;text-transform:none}
+.jo-observatory .jc-availability {padding-left:14px;border-left:1px solid var(--jo-line);margin-left:4px}
+.jo-observatory .jc-availability i{width:6px;height:6px;background:#5eeec6;box-shadow:none}
+.jo-observatory .jc-clock{font:14px var(--jh-mono);margin-right:12px}
+.jv.jc-clean.jh-tech.jo-observatory .jc-top-action,.jo-observatory .jc-popover>summary {
+  clip-path:none; border-color:transparent; border-radius:10px; background:transparent;
+  min-height:38px;padding:8px 12px; font:500 14px/1.2 var(--jh-title);letter-spacing:normal;
+  text-transform:none;color:#c0dce7;gap:8px
+}
+.jo-observatory .jc-top-action svg,.jo-observatory .jc-popover>summary svg {width:19px;height:19px;color:#80d5eb}
+.jv.jc-clean.jh-tech.jo-observatory .jc-top-action:hover,.jo-observatory .jc-popover>summary:hover,
+.jo-observatory .jc-popover[open]>summary {background:#102536;border-color:#235269;color:white}
+.jo-observatory .jo-message-count{font:11px var(--jh-mono);background:#103144;color:#98e6ff;border-radius:7px;padding:2px 5px}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-stage {
+  display:grid;grid-template-columns:minmax(170px,235px) minmax(0,1fr) minmax(170px,235px);
+  grid-template-rows:minmax(0,1fr);align-items:center;padding:12px clamp(32px,5.8vw,130px) 6px;gap:12px
+}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-core-wrap{grid-area:1/2;width:100%;max-width:610px;justify-self:center;align-self:center;gap:6px}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-core{width:min(50vh,38vw,510px);border-radius:50%;color:var(--acc);flex:none}
+.jo-observatory .jo-hologram-mode :is(.jv-canvas,.jo-undercurrent){
+  position:absolute;inset:12.5%;width:75%;height:75%;pointer-events:none;
+}
+@keyframes jo-drift {from{rotate:0deg}to{rotate:360deg}}
+@media(prefers-reduced-motion:no-preference){
+  .jv.jo-observatory .jo-hologram-mode[data-canvas-ready=true]>.jv-canvas{
+    animation:jo-drift 46s linear infinite!important;
+  }
+  .jv.jo-observatory .jo-hologram-mode[data-canvas-ready=true] .jo-undercurrent{
+    animation:jo-drift 33s linear reverse infinite paused!important;
+  }
+  .jv.jo-observatory .jo-hologram-mode[data-canvas-ready=true][data-motion=active] .jo-undercurrent{
+    animation-play-state:running!important;
+  }
+  .jv.jo-observatory .jo-hologram-mode[data-canvas-ready=true][data-motion=off] :is(.jv-canvas,.jo-undercurrent){
+    animation-play-state:paused!important;
+  }
+}
+.jo-observatory .jv-core[data-motion=off] .jo-hologram *{transition:none!important;animation-play-state:paused!important}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jw-orb-status{padding:0;min-width:0;min-height:40px;border:0;background:none;gap:0;text-align:center}
+.jo-observatory .jw-orb-status:before,.jo-observatory .jw-orb-status:after,.jo-observatory .jw-orb-status>span{display:none}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jw-orb-status strong{font:600 14px/1.4 var(--jh-title);letter-spacing:.09em;color:#cef5ff}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jw-orb-status small{font:13px/1.4 var(--jh-title);letter-spacing:normal;color:#92bccf;margin:2px 0 0}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-live{font:14px/1.4 var(--jh-title);color:#b9ddec;min-height:0;margin:0}
+.jo-observatory .jv-live:empty,.jo-observatory .jc-activity-controls:empty{display:none}
+.jo-telemetry {width:clamp(192px,14vw,228px);align-self:center;z-index:1;color:var(--jo-soft);font:12px var(--jh-title);text-align:left}
+.jo-telemetry-left {grid-area:1/1;justify-self:start}
+.jo-telemetry-right {grid-area:1/3;justify-self:end}
+.jo-module-heading{display:flex;align-items:center;gap:9px;color:#b6d8e7;font:600 11px var(--jh-title);letter-spacing:.12em;margin:0 0 18px}
+.jo-module-heading svg,.jo-voice-indicator svg{color:#6ddff8}
+.jo-module-rule{flex:1;height:1px;background:var(--jo-line)}
+.jo-gauge-control {display:block;border:0;background:none;color:var(--acc);cursor:pointer;width:134px;height:134px;margin:0 auto 13px}
+.jo-gauge-control:hover{color:white}
+.jo-machine-gauge{width:100%;height:100%}
+.jo-machine-gauge text{font:600 22px var(--jh-title);fill:#e3f8ff}
+.jo-machine-gauge .jo-gauge-label{font:10px var(--jh-mono);letter-spacing:1px;fill:#8bb9cf}
+.jo-cpu-history {display:block;width:100%;height:41px;color:#63dff9;margin-bottom:15px}
+.jo-panel-footnote,.jo-small-row,.jo-telemetry dt{font:11px var(--jh-mono);color:#82a7bc}
+.jo-small-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+.jo-small-row strong{color:#d0edf6;font:12px var(--jh-mono)}
+.jo-memory-track {height:4px;border-radius:8px;background:#132837;margin-top:10px;overflow:hidden}
+.jo-memory-track i {display:block;height:100%;background:#56c6ed}
+.jo-voice-indicator{display:flex;align-items:center;gap:10px;position:relative;margin-bottom:16px}
+.jo-voice-indicator>span{position:absolute;width:6px;height:6px;border-radius:50%;background:#6c8da2;right:4px;top:6px}
+.jo-voice-indicator>span.is-active{background:#53eec3}
+.jo-voice-indicator strong{display:block;font:600 12px var(--jh-title);color:#c0e5ee}
+.jo-voice-indicator small{display:block;font:12px var(--jh-title);margin-top:3px}
+.jo-telemetry dl{margin:0}
+.jo-telemetry dl>div{padding:11px 0;border-top:1px solid var(--jo-line)}
+.jo-telemetry dt{margin:0 0 3px}
+.jo-telemetry dd{font:14px/1.4 var(--jh-title);margin:0;color:#d0e8f2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-bar {
+  width:min(730px,calc(100% - 48px));max-width:730px;min-height:56px;margin:6px auto 8px;padding:7px 10px;
+  border:1px solid #274759;border-radius:17px;background:#0a1927;box-shadow:0 5px 22px #0002;backdrop-filter:none;gap:6px
+}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-bar:focus-within{border-color:var(--acc)}
+.jo-observatory .jv-bar:before,.jv.jc-clean.jh-tech.jo-observatory .jv-bar>.jv-mic{display:none}
+.jv.jc-clean.jh-tech.jo-observatory .jv-bar .jv-icon{width:38px;min-width:38px;height:38px;border:0;border-radius:12px;background:transparent;color:#9dcada}
+.jv.jc-clean.jh-tech.jo-observatory .jv-bar .jv-icon[type=submit]{background:var(--acc);color:#062438}
+.jv.jc-clean.jh-tech.jo-observatory .jv-bar input {font:15px/1.4 var(--jh-title);letter-spacing:normal;padding-left:5px;height:38px}
+.jo-observatory .jv-bar input::placeholder{color:#83a7bb}
+.jo-observatory-dock{display:flex;align-items:center;gap:3px;width:max-content;max-width:calc(100% - 32px);flex:none;overflow:auto;margin:0 auto 15px;padding:4px;background:transparent;scrollbar-width:thin}
+.jo-observatory-dock button{display:flex;align-items:center;justify-content:center;gap:7px;flex:none;border:0;border-radius:9px;background:transparent;color:#9dbccd;cursor:pointer;padding:10px 13px;font:500 13px/1.3 var(--jh-title)}
+.jo-observatory-dock button svg{color:#6dcbe8}
+.jo-observatory-dock button:hover,.jo-observatory .jv-bar .jv-icon:hover{background:#112737;color:white}
+.jo-observatory-dock button:focus-visible{outline-offset:-2px}
+.jv.jw-compact>.jo-observatory-dock,.jv.jv-vision-full .jo-telemetry{display:none!important}
+@media(max-width:700px){
+ .jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jc-top{padding:8px;min-height:50px;gap:5px}
+ .jo-observatory .jc-availability,.jo-observatory .jc-clock,.jo-observatory .jo-message-count,.jo-observatory .jh-brand-symbol,.jo-observatory .jc-top-action svg,.jo-observatory .jv-bar .jc-menu-icon,.jo-observatory .jo-context-hint{display:none}
+ .jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-brand{font-size:12px;letter-spacing:.1em}
+ .jv.jc-clean.jh-tech.jo-observatory .jc-top-action,.jo-observatory .jc-popover>summary{font-size:12px;min-height:34px;padding:6px;gap:3px}
+ .jo-observatory-dock button{flex-direction:column;font-size:11px;gap:4px;padding:5px}
+ .jo-observatory-dock{margin-bottom:7px}
+ .jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-bar{width:calc(100% - 22px);padding:5px;gap:3px;min-height:45px}
+ .jv.jc-clean.jh-tech.jo-observatory .jv-bar input{font-size:13px;padding:0}
+}
+@media(prefers-reduced-motion:reduce){.jo-observatory *{animation:none!important;transition:none!important}}
+
+
+.jo-hologram,.jo-hologram>svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;color:var(--acc)}
+.jo-phase-arcs{transform-origin:240px 240px;transition:transform .45s ease,opacity .3s}
+.jo-hologram[data-phase=listening] .jo-phase-arcs{transform:rotate(8deg)}.jo-hologram[data-phase=thinking] .jo-phase-arcs{transform:rotate(27deg);opacity:.9}.jo-hologram[data-phase=speaking] .jo-phase-arcs{transform:rotate(-12deg)}
+.jo-observatory .jc-drawer-backdrop{backdrop-filter:none;background:#01070bbd}.jo-observatory .jc-drawer{border-color:#274654;border-radius:0;background:#061017}.jo-observatory .jc-drawer>header h2{font:600 16px var(--jh-title);letter-spacing:normal}.jo-observatory .jc-drawer>header button{font:13px var(--jh-title);min-height:36px}
+.jv.jc-clean.jh-tech.jo-observatory .jw-message{border-radius:12px;border-color:#16303c;background:#0a1b25;font:14px/1.7 'Segoe UI',sans-serif}.jv.jc-clean.jh-tech.jo-observatory .jv-ultron.jw-message{background:none;border-color:transparent;border-left:1px solid #376c7e}.jo-observatory .jw-message>header b{font-size:11px;color:#90bfce}
+.jv.jc-clean.jh-tech.jw-custom.jo-observatory .jw-message{font-size:calc(14px * var(--jw-font-scale,1));border-radius:var(--jw-radius)}
+@media(max-width:1100px){.jo-telemetry{display:none}.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-stage{grid-template-columns:minmax(0,1fr);padding:12px 20px;gap:0}.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-core-wrap{grid-area:1/1}.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-core{width:min(48vh,64vw,450px)}}
+/* Reserve room for status, controls and a three-line reply on short screens. */
+@supports(width:1cqh){
+ .jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-stage{container-type:size}
+ .jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-core{width:min(51vh,38vw,510px,max(140px,calc(100cqh - 165px)))}
+ @media(max-width:1100px){.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-core{width:min(48vh,64vw,450px,max(140px,calc(100cqh - 165px)))}}
+ @media(max-width:660px){.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-core{width:min(76vw,39vh,360px,max(130px,calc(100cqh - 165px)))}}
+}
+/* Keep the waveform away from the response preview on short windows. */
+@media (max-height:800px){
+ .jo-observatory .jv-core-wrap:has(.jc-activity-controls:not(:empty),.jc-active-modes) .jv-live:empty{display:none}
+ .jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-core-wrap:has(.jc-activity-controls:not(:empty),.jc-active-modes) .jv-core{max-width:max(105px,calc(100cqh - 224px))}
+}
+.jo-observatory .jo-reply-preview{border-radius:12px}
+.jo-observatory .jo-cpu-history{height:auto;max-height:46px}
+.jo-observatory .jo-telemetry .jo-gauge-control:focus-visible{border-radius:50%}
+/* Both canvases share the SVG's center and are rasterized only on resize or theme change. */
+.jh-reactor-mode.jo-hologram-mode>.jv-canvas{visibility:visible;z-index:3;pointer-events:none}
+.jo-hologram-mode>.jo-hologram{z-index:2}
+.jo-hologram-mode[data-canvas-ready=true] .jo-static-mesh{display:none}
+/* Desktop command bar. The instrumentation stays visible while actions are grouped. */
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jc-top{min-height:74px;padding:12px clamp(24px,3.4vw,72px);border-bottom:0}
+.jo-observatory .jh-brand-symbol{clip-path:none;background:none;border:none;width:36px;height:36px}
+.jo-observatory .jc-clock{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;margin:0;white-space:nowrap}
+.jo-observatory .jc-clock span{font:13px var(--jh-title);color:var(--jo-soft)}
+.jo-observatory .jc-clock span::first-letter{text-transform:uppercase}
+.jo-observatory .jc-clock b{font:500 16px var(--jh-mono);color:#d4effc;padding-left:16px;border-left:1px solid #254051}
+.jo-observatory .jf-menu>summary:after,.jo-observatory .jf-launcher>summary:after{display:none}
+.jv.jc-clean.jh-tech.jo-observatory .jf-menu>summary{min-width:40px;padding:0;border-radius:50%;background:#0d1e2d;border:1px solid #20384a}
+.jo-observatory .jf-menu>summary .jc-menu-icon svg{width:22px;height:22px;color:#bbdfee}
+.jo-observatory .jf-menu>summary>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-core-wrap{gap:10px}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jw-orb-status{padding:2px 0;gap:0}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jw-orb-status strong{font:600 11px/1.5 var(--jh-mono);color:#83ddf5;letter-spacing:.16em;display:flex;align-items:center;justify-content:center;gap:9px}
+.jo-observatory .jw-orb-status strong:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jw-orb-status small{font:400 17px/1.5 var(--jh-title);color:#c7dce8;margin:5px 0 0}
+.jo-observatory .jo-module-heading{color:#c5e4f0;gap:10px}
+.jo-observatory .jo-module-heading svg{width:19px;height:19px;color:var(--acc)}
+.jo-observatory .jo-gauge-control{height:142px;width:142px}
+.jo-observatory .jo-voice-indicator{margin-bottom:19px}
+.jo-observatory .jo-telemetry dl>div{padding:13px 0}
+.jo-observatory .jo-machine-gauge text{font-family:var(--jh-mono)}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-bar{
+  width:min(710px,calc(100% - 44px));min-height:62px;gap:16px;
+  border-radius:36px;border:1px solid #295067;background:#0b1c2b;
+  padding:8px 10px 8px 14px;margin:12px auto clamp(26px,5.2vh,68px);
+}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory.jw-custom .jv-bar{background:var(--jw-panel);border-radius:var(--jw-radius)}
+.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-bar input{padding-left:0;color:#ecfaff;border:0;min-height:38px}
+.jo-observatory .jv-bar input::placeholder{color:#9ab6c8}
+.jo-observatory .jf-launcher{display:flex;align-items:center;gap:12px}
+.jo-observatory .jf-launcher:after{content:'';width:1px;height:22px;background:#244457}
+.jv.jc-clean.jh-tech.jo-observatory .jf-launcher>summary{gap:8px;min-height:38px;border-radius:24px;padding:8px 12px;font:500 14px var(--jh-title);color:#c3e4f1}
+.jo-observatory .jf-launcher .jc-menu-icon{display:flex;color:#74cce8}
+.jv.jc-clean.jh-tech.jo-observatory .jf-launcher:is([open],:hover)>summary{background:#163448}
+.jo-observatory .jf-primary{display:grid;place-items:center;background:var(--acc);color:#031924;border:0;flex:none;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:transform 150ms ease-out}
+.jo-observatory .jf-primary[aria-pressed=true]{background:#143447;color:var(--acc);border:1px solid var(--acc)}
+.jo-observatory .jf-primary:hover{transform:scale(1.05)}
+.jo-observatory .jf-primary:active{transform:scale(.95)}
+.jo-observatory :is(.jf-launcher,.jf-menu)>.jc-popover-body{
+  background:#0a1927;color:#d6e8f2;border:1px solid #234658;border-radius:18px;padding:9px;
+  box-shadow:0 16px 40px #0006;scrollbar-width:thin;overscroll-behavior:contain;
+}
+.jo-observatory .jf-launcher>.jc-popover-body{
+  left:-12px;top:auto;right:auto;bottom:calc(100% + 22px);
+  width:min(340px,calc(100vw - 48px));max-width:none;min-width:0;max-height:min(60vh,510px);box-sizing:border-box;
+}
+.jo-observatory :is(.jf-launcher,.jf-menu) .jc-popover-body button{
+  display:flex;align-items:center;gap:11px;padding:10px 12px;min-height:39px;flex-shrink:0;
+  border-radius:10px;font:14px/1.35 var(--jh-title);color:#d5e5f1;text-transform:none;letter-spacing:normal;
+}
+.jo-observatory :is(.jf-launcher,.jf-menu) .jc-popover-body button svg{width:18px;height:18px;flex:none;color:#79d0e8}
+.jo-observatory :is(.jf-launcher,.jf-menu) .jc-popover-body button:is(:hover,:focus-visible){background:#142f42;color:white}
+.jo-observatory .jf-launcher button.jf-all{background:#102b3e;color:#bcf2ff;font-weight:600}
+.jo-observatory .jf-launcher button.jf-all svg:last-child,.jo-observatory .jf-launcher kbd{margin-left:auto}
+.jo-observatory .jf-launcher kbd{font:13px var(--jh-mono);color:#9abaca}
+.jo-observatory .jf-launcher .jf-heading{padding:12px 12px 4px;color:#88acbd;font:600 11px/1.5 var(--jh-title);text-transform:uppercase}
+.jo-observatory .jf-launcher button[aria-pressed=true]:after{content:'';margin-left:auto;background:#5feecc;width:7px;height:7px;border-radius:50%}
+.jo-observatory .jf-launcher .jo-observatory-dock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:none;gap:2px;margin:0;padding:0 0 7px;border-bottom:1px solid #203548;overflow:visible}
+.jo-observatory .jf-launcher .jo-observatory-dock button{flex-direction:row;justify-content:start;min-width:0;transform:none}
+.jo-observatory .jf-launcher .jo-observatory-dock span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jo-observatory .jf-menu .jc-popover-body .jc-danger,.jo-observatory .jf-menu .jc-danger svg{color:#ffada8}
+.jo-observatory .jv-tools{background:#081825;border-color:#294757;border-radius:16px}
+@media(prefers-reduced-motion:no-preference){
+ .jo-observatory :is(.jf-launcher,.jf-menu)[open]>.jc-popover-body{animation:jf-pop .15s ease-out}
+ .jo-observatory .jf-primary svg{animation:jf-pop .12s ease-out}
+}
+@keyframes jf-pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:920px){.jo-observatory .jc-clock span{display:none}.jo-observatory .jc-clock b{border:none;padding:0}}
+@media(max-width:660px){
+ .jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jc-top{min-height:54px;padding:8px 14px}
+ .jo-observatory .jc-clock{display:none}
+ .jo-observatory .jh-brand-symbol{display:grid;width:26px;height:26px}
+ .jo-observatory .jh-brand-symbol svg{width:26px;height:26px}
+ .jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-bar{margin:10px auto 20px;width:calc(100% - 24px);gap:9px;padding:6px 8px;min-height:50px}
+ .jo-observatory .jf-primary{width:38px;height:38px}
+ .jo-observatory .jf-launcher{gap:3px}
+ .jo-observatory .jf-launcher>.jc-popover-body{left:-4px}
+ .jv.jc-clean.jh-tech.jo-observatory .jf-launcher>summary{padding:6px;font-size:12px}
+ .jo-observatory .jf-launcher .jc-menu-icon{display:none}
+ .jo-observatory .jf-launcher .jo-observatory-dock button{padding:9px 7px;gap:6px;font-size:13px}
+}
+@media(max-height:740px){.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jv-bar{margin:6px auto 16px}.jv.jc-clean.jo-orbit.jh-tech.jo-observatory .jc-top{min-height:55px}}
+
+.jo-observatory .jf-close-tools{float:right;display:grid;place-items:center;width:32px;height:32px;color:#a3cfe3;background:#102c41;border:0;border-radius:50%;cursor:pointer}
+@media(min-width:760px){
+ .jo-observatory .jf-launcher>.jc-popover-body{width:690px;left:-5px;display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;padding:13px 16px;max-height:min(58vh,450px)}
+ .jo-observatory .jf-launcher :is(.jf-all,.jf-heading,.jo-observatory-dock){grid-column:1/-1}
+ .jo-observatory .jf-launcher .jo-observatory-dock{grid-template-columns:repeat(5,minmax(0,1fr));padding:2px 0 10px}
+ .jo-observatory .jf-launcher .jo-observatory-dock button{padding:9px 7px;justify-content:center;gap:8px;flex-direction:column;font-size:13px}
+ .jo-observatory .jf-launcher .jo-observatory-dock button svg{width:22px;height:22px}
+ .jo-observatory .jf-launcher .jo-observatory-dock span{max-width:100%}
+}
